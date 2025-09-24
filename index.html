@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Stock Price Predictor</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+</head>
+<body class="bg-light">
+
+<div class="container mt-5">
+    <div class="card shadow p-4">
+        <h1 class="text-center">📊 Stock Price Prediction</h1>
+        <form method="POST" class="text-center mt-3">
+            <label class="form-label">Enter Stock Symbol:</label>
+            <input type="text" name="symbol" class="form-control w-25 d-inline" required>
+            <button type="submit" class="btn btn-primary">Predict</button>
+        </form>
+
+        {% if lr and rf %}
+        <div class="mt-4">
+            <h3>Predicted Next-Day Closing Prices:</h3>
+            <p><b>Linear Regression:</b> {{ lr | round(2) }}</p>
+            <p><b>Random Forest:</b> {{ rf | round(2) }}</p>
+
+            <h3>📈 Summary</h3>
+            <p><b>Previous Close:</b> {{ prev_close | round(2) }}</p>
+            <p><b>Expected Change (RF):</b> {{ (rf - prev_close) | round(2) }} 
+               ({{ percent_change | round(2) }}%) {{ trend }}
+            </p>
+        </div>
+
+        {% if chart_path %}
+        <div class="mt-4 text-center">
+            <h3>📉 Actual vs Predicted (Random Forest)</h3>
+            <img src="{{ chart_path }}" class="img-fluid rounded shadow">
+        </div>
+        {% endif %}
+
+        {% endif %}
+    </div>
+</div>
+
+</body>
+</html>
